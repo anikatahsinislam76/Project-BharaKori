@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BharaKori - Rent,Save and Thrive!</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #d97878; color: #8c2323; }
+        .feed-container { display: flex; flex-wrap: wrap; gap: 20px; }
+        .card { border: 1px solid #191212; padding: 15px; border-radius: 8px; background: white; width: 200px; }
+        .card h3 { margin: 0 0 10px 0; color: #4e4b4b; }
+        .price { color : #e91e63; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1> BharaKori Wardrobe Feed </h1>
+    <hr>
+    <div class= "feed-container">
+        {% for item in listings %}
+            <div class="card">
+                <h3>{{ item.title }}</h3>
+                <p><strong>Brand:</strong> {{ item.brand }}</p>
+                <p class="price">{{ item.daily_rent_price }}BDT /Day</p>
+                <p>Owner: {{ item.owner.username }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
